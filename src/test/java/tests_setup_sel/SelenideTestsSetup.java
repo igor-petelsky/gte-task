@@ -2,6 +2,7 @@ package tests_setup_sel;
 
 import com.codeborne.selenide.Selenide;
 import configs.SelenideConfig;
+import helpers.NetworkHelper;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeSuite;
@@ -20,6 +21,7 @@ public class SelenideTestsSetup {
     @BeforeMethod
     public void beforeMethodSetup() {
         open(defaultUrl);
+        NetworkHelper.waitForNetworkRequest("product/details", 15000);
     }
 
     @AfterMethod(alwaysRun = true)

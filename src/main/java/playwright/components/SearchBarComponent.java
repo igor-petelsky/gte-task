@@ -10,6 +10,7 @@ public class SearchBarComponent {
     private final Locator searchField;
     private final Locator searchSubmitButton;
 
+
     public SearchBarComponent(Page page) {
         this.page = page;
         this.searchField = page.locator("//*[@data-testid='search-suggest-input']");
